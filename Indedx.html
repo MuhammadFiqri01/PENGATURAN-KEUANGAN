@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catatan Keuangan Pribadi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">💰</div>
+  <h1>Catatan Keuangan Pribadi</h1>
+  <p>Catat pemasukan dan pengeluaran, pantau saldo, dan lihat ke mana uangmu pergi</p>
+</header>
+
+<main>
+  <section class="stats" id="statistik"></section>
+  <div class="banner" id="kesehatan"></div>
+
+  <section class="card">
+    <h2>✍️ Tambah Transaksi</h2>
+    <form id="form">
+      <label>Jenis
+        <select id="jenis">
+          <option value="Pemasukan">Pemasukan</option>
+          <option value="Pengeluaran">Pengeluaran</option>
+        </select>
+      </label>
+      <label>Kategori<select id="kategori"></select></label>
+      <label>Keterangan<input id="ket" required placeholder="Contoh: Makan siang"></label>
+      <label>Jumlah (Rp)<input id="jumlah" type="number" min="0" step="100" required placeholder="50000"></label>
+      <label>Tanggal<input id="tgl" type="date" required></label>
+      <button type="submit">＋ Simpan</button>
+    </form>
+    <div class="msg" id="pesan"></div>
+  </section>
+
+  <section class="card">
+    <h2>📊 Rekap Pengeluaran per Kategori</h2>
+    <div id="rekapKategori"></div>
+  </section>
+
+  <section class="card">
+    <h2>📋 Riwayat Transaksi</h2>
+    <div class="tools">
+      <input id="cari" placeholder="🔍 Cari keterangan atau kategori…">
+      <select id="filter">
+        <option value="Semua">Semua jenis</option>
+        <option value="Pemasukan">Pemasukan</option>
+        <option value="Pengeluaran">Pengeluaran</option>
+      </select>
+      <button type="button" class="small ghost" id="reset">↺ Reset Data</button>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>No</th><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Jenis</th><th>Jumlah</th><th>Aksi</th></tr></thead>
+        <tbody id="isi"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer>Data tersimpan di browser kamu<br><span id="infoDb"></span></footer>
+
+<script src="script.js"></script>
+</body>
+</html>
